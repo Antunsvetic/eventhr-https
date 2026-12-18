@@ -66,8 +66,13 @@ jobs:
           git push origin develop
           git push origin "v${{ steps.version.outputs.version }}"
 
+      # npm >= 11.5 supports trusted publishing (OIDC, no token to expire).
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      # Runs on every push: `changeset publish` only publishes versions that are
+      # not on npm yet, so a failed publish is retried by the next push.
       - name: Publish to NPM
-        if: steps.changesets.outputs.has_changesets == 'true'
         run: npm run changeset:publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
