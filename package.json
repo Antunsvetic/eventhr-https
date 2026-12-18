@@ -21,34 +21,35 @@
     "build": "vite build",
     "dev": "vite build --watch",
     "lint": "tsc --noEmit",
-    "prepublishOnly": "npm run build",
     "changeset": "changeset",
     "changeset:version": "changeset version",
-    "changeset:publish": "changeset publish"
+    "changeset:publish": "changeset publish",
+    "generate:api": "node scripts/generate-api.mjs",
+    "format": "prettier --write \"src/**/*.ts\" scripts",
+    "prepack": "npm run build"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.108.8",
     "axios": "^1.7.9"
   },
   "peerDependencies": {
-    "@tanstack/react-query": "^5.0.0",
     "react": ">=18.0.0"
   },
   "peerDependenciesMeta": {
     "react": {
       "optional": true
-    },
-    "@tanstack/react-query": {
-      "optional": true
     }
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.11",
-    "@tanstack/react-query": "^5.64.2",
     "@types/node": "^22.10.7",
-    "@types/react": "^18.3.18",
-    "typescript": "^5.7.3",
-    "vite": "^6.0.11",
-    "vite-plugin-dts": "^4.4.0"
+    "@types/react": "^19.3.4",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vite-plugin-dts": "^4.5.4"
   },
   "keywords": [
     "eventhr",
@@ -63,5 +64,12 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Antunsvetic/eventhr-https.git"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "all",
+    "tabWidth": 4,
+    "printWidth": 100,
+    "arrowParens": "always"
   }
 }
