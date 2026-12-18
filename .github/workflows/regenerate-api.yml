@@ -1,0 +1,69 @@
+name: Regenerate API
+
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: write
+    pull-requests: write
+
+concurrency:
+    group: ${{ github.workflow }}
+    cancel-in-progress: false
+
+jobs:
+    regenerate:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  ref: develop
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            - name: Generate API client
+              run: npm run generate:api
+              env:
+                  API_BASE_URL: ${{ secrets.API_BASE_URL || vars.API_BASE_URL }}
+            - name: Check for changes
+              id: diff
+              shell: bash
+              run: |
+                  if [ -n "$(git status --porcelain src/api)" ]; then
+                      echo "changed=true" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "changed=false" >> "$GITHUB_OUTPUT"
+                  fi
+            - name: Typecheck and build
+              if: steps.diff.outputs.changed == 'true'
+              run: |
+                  npm run lint
+                  npm run build
+            - name: Add changeset
+              if: steps.diff.outputs.changed == 'true'
+              run: |
+                  cat > .changeset/regenerate-api.md <<'EOF'
+                  ---
+                  'eventhr-http-client': patch
+                  ---
+
+                  Regenerate API client from the latest OpenAPI spec
+                  EOF
+            - name: Open pull request
+              if: steps.diff.outputs.changed == 'true'
+              uses: peter-evans/create-pull-request@v7
+              with:
+                  branch: chore/regenerate-api
+                  base: develop
+                  add-paths: |
+                      src/api
+                      .changeset/regenerate-api.md
+                  commit-message: 'chore: regenerate API client'
+                  title: 'chore: regenerate API client'
+                  body: |
+                      Automated regeneration of `src/api` from the OpenAPI spec (`API_BASE_URL/v3/api-docs`) via `npm run generate:api`.
+
+                      Typecheck and build passed in the workflow. Merging releases a patch version.
+                  delete-branch: true
