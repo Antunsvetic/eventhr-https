@@ -66,3 +66,7 @@ export type CategoryResponse = Schemas['CategoryResponse'];
 export type PageCategoryResponse = Schemas['PageCategoryResponse'];
 export type AdResponse = Schemas['AdResponse'];
 export type PageAdResponse = Schemas['PageAdResponse'];
+export type EventFeature = Schemas['EventFeature'];
+export type UserRole = Schemas['UserRole'];
+export type FileType = Schemas['FileType'];
+export type SocialProvider = Schemas['SocialProvider'];

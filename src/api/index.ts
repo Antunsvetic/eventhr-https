@@ -2,6 +2,7 @@
 export { EventhrHttpClient, type EventhrHttpConfig } from './EventhrHttp';
 export type { components, operations, paths } from './api-types';
 export type * from './schemas';
+export * from './enums';
 export type {
     OperationBody,
     OperationId,
@@ -11,7 +12,8 @@ export type {
 } from './operation-types';
 export { ApiError, toApiError } from './common/ApiError';
 export { HttpClient } from './common/HttpClient';
-export type { MutationOptions, UseQueryOptions } from './common/types';
+export type { ApiErrorBody } from './common/ApiError';
+export type { MutationOptions, UseInfiniteQueryOptions, UseQueryOptions } from './common/types';
 export * from './common/invalidation';
 export * from './common/pagination';
 export * from './ad';

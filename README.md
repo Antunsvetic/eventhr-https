@@ -23,9 +23,12 @@ const EventsList = () => {
 
 - **Hooks:** one per endpoint, named after its operationId: `useGetEvents`, `useGetEvent`, `useCreateCollection`, `useGetProfile`, ...
 - **Types:** every backend schema is exported by name (`EventResponse`, `CollectionResponse`, ...), plus `components`, `paths` and `operations`.
+- **Enums:** named types and value arrays: `EventFeature` + `EVENT_FEATURE_VALUES`, `UserRole` + `USER_ROLE_VALUES`, `FileType`, `SocialProvider`.
+- **Infinite lists:** every paged GET also gets an infinite hook (`useGetEventsInfinite(params)`) that starts at page 1 and stops at the last page. `Page<T>` and `PageItem<PageEventResponse>` cover paged shapes.
+- **`select`:** query hooks are generic, so `useGetEvents(params, { select: (page) => page.content })` returns the selected type.
 - **Services:** `EventhrHttp.Event.v1.getEvents(params)` (or `EventApi.v1.getEvents(params)`) for calls outside React.
 - **Query keys:** `eventKeys.all`, `eventKeys.getEvents(params)`, ... Every mutation invalidates its own entity; pass `invalidate: [otherKeys.all]` for more.
-- **Errors:** hooks reject with `ApiError` (`message`, `status`, `details`). Calling services directly gives axios errors, so auth interceptors can read `error.response`.
+- **Errors:** hooks reject with `ApiError` (`message`, `status`, backend `code`, `details`). Calling services directly gives axios errors, so auth interceptors can read `error.response`.
 - **Saving events:** `useToggleEventInCollection` and `useUnsaveEvent` (hand-written in `src/extensions/`) update `isSaved` optimistically.
 - **Pagination:** the backend uses 1-based pages (`API_FIRST_PAGE`).
 
@@ -42,6 +45,8 @@ The generator also smooths over the spec:
 
 - Springdoc's deduplicated operationIds (`getAll_1`, `update_2`, ...) become `getEvents`, `updateCollection`, ... using the controller tag. Clashes fail the run; resolve them in `OPERATION_ID_OVERRIDES`.
 - Response schema properties are marked required (the backend always sends every key). Fields that can be null are listed in `NULLABLE_RESPONSE_FIELDS`.
+- Inline enums are hoisted into named types, one per distinct value set. Names come from the property (`features` → `Feature`); rename them in `ENUM_NAMES`. An ambiguous name fails the run.
+- The output is deterministic: regenerating an unchanged spec produces no diff.
 
 The **Regenerate API** workflow (Actions → Regenerate API → Run workflow) does the same on CI. It needs an `API_BASE_URL` repository secret or variable. If anything changed, it opens a PR with a patch changeset.
 

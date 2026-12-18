@@ -11,9 +11,9 @@ export const searchKeys = {
     search: (params: OperationQuery<'search'>) => [...searchKeys.all, 'search', params] as const,
 };
 
-export const useSearch = (
+export const useSearch = <TData = OperationResult<'search'>>(
     params: OperationQuery<'search'>,
-    options?: UseQueryOptions<OperationResult<'search'>>,
+    options?: UseQueryOptions<OperationResult<'search'>, TData>,
 ) =>
     useQuery({
         ...options,

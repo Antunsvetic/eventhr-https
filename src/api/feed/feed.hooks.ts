@@ -11,7 +11,9 @@ export const feedKeys = {
     getFeed: () => [...feedKeys.all, 'getFeed'] as const,
 };
 
-export const useGetFeed = (options?: UseQueryOptions<OperationResult<'getFeed'>>) =>
+export const useGetFeed = <TData = OperationResult<'getFeed'>>(
+    options?: UseQueryOptions<OperationResult<'getFeed'>, TData>,
+) =>
     useQuery({
         ...options,
         queryKey: feedKeys.getFeed(),

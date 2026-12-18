@@ -671,31 +671,7 @@ export interface components {
             /** Format: int32 */
             capacity?: number;
             imageIds?: string[];
-            features?: (
-                | 'FREE_ENTRY'
-                | 'PAID_ENTRY'
-                | 'RESERVATION_REQUIRED'
-                | 'INDOOR'
-                | 'OUTDOOR'
-                | 'FREE_PARKING_NEARBY'
-                | 'PAID_PARKING_NEARBY'
-                | 'NO_PARKING_AVAILABLE'
-                | 'PUBLIC_TRANSPORT_NEARBY'
-                | 'WHEELCHAIR_ACCESSIBLE'
-                | 'ACCESSIBLE_RESTROOM'
-                | 'FAMILY_FRIENDLY'
-                | 'PET_FRIENDLY'
-                | 'FOOD_AVAILABLE'
-                | 'DRINKS_AVAILABLE'
-                | 'VEGAN_VEGETARIAN_OPTIONS'
-                | 'CARD_PAYMENT_AVAILABLE'
-                | 'CASH_ONLY'
-                | 'NON_SMOKING'
-                | 'SMOKING_ALLOWED'
-                | 'ADULTS_ONLY_18_PLUS'
-                | 'CLOAKROOM_AVAILABLE'
-                | 'BABY_CHANGING_FACILITY'
-            )[];
+            features?: components['schemas']['EventFeature'][];
             /** Format: uuid */
             categoryId: string;
             /** Format: uuid */
@@ -725,9 +701,7 @@ export interface components {
             name: string;
             username: string;
             password: string;
-            /** @enum {string} */
-            userRole:
-                'ADMIN' | 'CUSTOMER' | 'PRIVATE_ORGANIZER' | 'PUBLIC_ORGANIZER' | 'SUB_ORGANIZER';
+            userRole: components['schemas']['UserRole'];
         };
         CreateOnboardingRequest: {
             categoryIds: string[];
@@ -746,8 +720,7 @@ export interface components {
             url: string;
             /** Format: int64 */
             fileSize: number;
-            /** @enum {string} */
-            fileType: 'IMAGE' | 'VIDEO' | 'DOCUMENT';
+            fileType: components['schemas']['FileType'];
             createdAt: string;
             updatedAt: string | null;
         };
@@ -764,31 +737,7 @@ export interface components {
             /** Format: int32 */
             capacity?: number;
             imageIds?: string[];
-            features?: (
-                | 'FREE_ENTRY'
-                | 'PAID_ENTRY'
-                | 'RESERVATION_REQUIRED'
-                | 'INDOOR'
-                | 'OUTDOOR'
-                | 'FREE_PARKING_NEARBY'
-                | 'PAID_PARKING_NEARBY'
-                | 'NO_PARKING_AVAILABLE'
-                | 'PUBLIC_TRANSPORT_NEARBY'
-                | 'WHEELCHAIR_ACCESSIBLE'
-                | 'ACCESSIBLE_RESTROOM'
-                | 'FAMILY_FRIENDLY'
-                | 'PET_FRIENDLY'
-                | 'FOOD_AVAILABLE'
-                | 'DRINKS_AVAILABLE'
-                | 'VEGAN_VEGETARIAN_OPTIONS'
-                | 'CARD_PAYMENT_AVAILABLE'
-                | 'CASH_ONLY'
-                | 'NON_SMOKING'
-                | 'SMOKING_ALLOWED'
-                | 'ADULTS_ONLY_18_PLUS'
-                | 'CLOAKROOM_AVAILABLE'
-                | 'BABY_CHANGING_FACILITY'
-            )[];
+            features?: components['schemas']['EventFeature'][];
             /** Format: uuid */
             categoryId: string;
             /** Format: uuid */
@@ -816,8 +765,7 @@ export interface components {
             refreshToken: string;
         };
         SocialAuthenticationTokenRequest: {
-            /** @enum {string} */
-            provider: 'GOOGLE' | 'FACEBOOK';
+            provider: components['schemas']['SocialProvider'];
             token: string;
         };
         SocialAuthenticationResponse: {
@@ -877,8 +825,7 @@ export interface components {
             name: string;
             username: string;
             imageId: string;
-            /** @enum {string} */
-            role: 'ADMIN' | 'CUSTOMER' | 'PRIVATE_ORGANIZER' | 'PUBLIC_ORGANIZER' | 'SUB_ORGANIZER';
+            role: components['schemas']['UserRole'];
             createdAt: string;
             updatedAt: string | null;
             emailVerified: boolean;
@@ -977,31 +924,7 @@ export interface components {
             capacity: number;
             organizer: components['schemas']['BaseValueObjectResponse'];
             category: components['schemas']['BaseValueObjectResponse'];
-            features: (
-                | 'FREE_ENTRY'
-                | 'PAID_ENTRY'
-                | 'RESERVATION_REQUIRED'
-                | 'INDOOR'
-                | 'OUTDOOR'
-                | 'FREE_PARKING_NEARBY'
-                | 'PAID_PARKING_NEARBY'
-                | 'NO_PARKING_AVAILABLE'
-                | 'PUBLIC_TRANSPORT_NEARBY'
-                | 'WHEELCHAIR_ACCESSIBLE'
-                | 'ACCESSIBLE_RESTROOM'
-                | 'FAMILY_FRIENDLY'
-                | 'PET_FRIENDLY'
-                | 'FOOD_AVAILABLE'
-                | 'DRINKS_AVAILABLE'
-                | 'VEGAN_VEGETARIAN_OPTIONS'
-                | 'CARD_PAYMENT_AVAILABLE'
-                | 'CASH_ONLY'
-                | 'NON_SMOKING'
-                | 'SMOKING_ALLOWED'
-                | 'ADULTS_ONLY_18_PLUS'
-                | 'CLOAKROOM_AVAILABLE'
-                | 'BABY_CHANGING_FACILITY'
-            )[];
+            features: components['schemas']['EventFeature'][];
             /** Format: int32 */
             attendeeCount: number;
             images: components['schemas']['FileVoResponse'][];
@@ -1046,31 +969,7 @@ export interface components {
             /** Format: int32 */
             capacity: number;
             images: components['schemas']['FileVoResponse'][];
-            features: (
-                | 'FREE_ENTRY'
-                | 'PAID_ENTRY'
-                | 'RESERVATION_REQUIRED'
-                | 'INDOOR'
-                | 'OUTDOOR'
-                | 'FREE_PARKING_NEARBY'
-                | 'PAID_PARKING_NEARBY'
-                | 'NO_PARKING_AVAILABLE'
-                | 'PUBLIC_TRANSPORT_NEARBY'
-                | 'WHEELCHAIR_ACCESSIBLE'
-                | 'ACCESSIBLE_RESTROOM'
-                | 'FAMILY_FRIENDLY'
-                | 'PET_FRIENDLY'
-                | 'FOOD_AVAILABLE'
-                | 'DRINKS_AVAILABLE'
-                | 'VEGAN_VEGETARIAN_OPTIONS'
-                | 'CARD_PAYMENT_AVAILABLE'
-                | 'CASH_ONLY'
-                | 'NON_SMOKING'
-                | 'SMOKING_ALLOWED'
-                | 'ADULTS_ONLY_18_PLUS'
-                | 'CLOAKROOM_AVAILABLE'
-                | 'BABY_CHANGING_FACILITY'
-            )[];
+            features: components['schemas']['EventFeature'][];
             /** Format: int32 */
             attendeeCount: number;
             isDeleted: boolean;
@@ -1253,6 +1152,37 @@ export interface components {
             last: boolean;
             empty: boolean;
         };
+        /** @enum {string} */
+        EventFeature:
+            | 'FREE_ENTRY'
+            | 'PAID_ENTRY'
+            | 'RESERVATION_REQUIRED'
+            | 'INDOOR'
+            | 'OUTDOOR'
+            | 'FREE_PARKING_NEARBY'
+            | 'PAID_PARKING_NEARBY'
+            | 'NO_PARKING_AVAILABLE'
+            | 'PUBLIC_TRANSPORT_NEARBY'
+            | 'WHEELCHAIR_ACCESSIBLE'
+            | 'ACCESSIBLE_RESTROOM'
+            | 'FAMILY_FRIENDLY'
+            | 'PET_FRIENDLY'
+            | 'FOOD_AVAILABLE'
+            | 'DRINKS_AVAILABLE'
+            | 'VEGAN_VEGETARIAN_OPTIONS'
+            | 'CARD_PAYMENT_AVAILABLE'
+            | 'CASH_ONLY'
+            | 'NON_SMOKING'
+            | 'SMOKING_ALLOWED'
+            | 'ADULTS_ONLY_18_PLUS'
+            | 'CLOAKROOM_AVAILABLE'
+            | 'BABY_CHANGING_FACILITY';
+        /** @enum {string} */
+        UserRole: 'ADMIN' | 'CUSTOMER' | 'PRIVATE_ORGANIZER' | 'PUBLIC_ORGANIZER' | 'SUB_ORGANIZER';
+        /** @enum {string} */
+        FileType: 'IMAGE' | 'VIDEO' | 'DOCUMENT';
+        /** @enum {string} */
+        SocialProvider: 'GOOGLE' | 'FACEBOOK';
     };
     responses: never;
     parameters: never;
@@ -1905,12 +1835,7 @@ export interface operations {
                 size?: number;
                 /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
                 sort?: string[];
-                userRole?:
-                    | 'ADMIN'
-                    | 'CUSTOMER'
-                    | 'PRIVATE_ORGANIZER'
-                    | 'PUBLIC_ORGANIZER'
-                    | 'SUB_ORGANIZER';
+                userRole?: components['schemas']['UserRole'];
             };
             header?: never;
             path?: never;
@@ -2292,31 +2217,7 @@ export interface operations {
                 radiusKm?: number;
                 organizerId?: string;
                 subOrganizerId?: string;
-                features?: (
-                    | 'FREE_ENTRY'
-                    | 'PAID_ENTRY'
-                    | 'RESERVATION_REQUIRED'
-                    | 'INDOOR'
-                    | 'OUTDOOR'
-                    | 'FREE_PARKING_NEARBY'
-                    | 'PAID_PARKING_NEARBY'
-                    | 'NO_PARKING_AVAILABLE'
-                    | 'PUBLIC_TRANSPORT_NEARBY'
-                    | 'WHEELCHAIR_ACCESSIBLE'
-                    | 'ACCESSIBLE_RESTROOM'
-                    | 'FAMILY_FRIENDLY'
-                    | 'PET_FRIENDLY'
-                    | 'FOOD_AVAILABLE'
-                    | 'DRINKS_AVAILABLE'
-                    | 'VEGAN_VEGETARIAN_OPTIONS'
-                    | 'CARD_PAYMENT_AVAILABLE'
-                    | 'CASH_ONLY'
-                    | 'NON_SMOKING'
-                    | 'SMOKING_ALLOWED'
-                    | 'ADULTS_ONLY_18_PLUS'
-                    | 'CLOAKROOM_AVAILABLE'
-                    | 'BABY_CHANGING_FACILITY'
-                )[];
+                features?: components['schemas']['EventFeature'][];
                 cityId?: string;
                 countyId?: string;
                 countryId?: string;

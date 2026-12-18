@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import Onboarding from './index';
 import { unwrap } from '../common/unwrap';
 import { invalidateQueries } from '../common/invalidation';
+
 import type { OperationBody, OperationResult } from '../operation-types';
 import type { MutationOptions, UseQueryOptions } from '../common/types';
 
@@ -11,7 +12,9 @@ export const onboardingKeys = {
     getOnboarding: () => [...onboardingKeys.all, 'getOnboarding'] as const,
 };
 
-export const useGetOnboarding = (options?: UseQueryOptions<OperationResult<'getOnboarding'>>) =>
+export const useGetOnboarding = <TData = OperationResult<'getOnboarding'>>(
+    options?: UseQueryOptions<OperationResult<'getOnboarding'>, TData>,
+) =>
     useQuery({
         ...options,
         queryKey: onboardingKeys.getOnboarding(),

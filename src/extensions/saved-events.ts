@@ -5,6 +5,7 @@
 // calls with an optimistic `isSaved` update on every cached event list and
 // event detail, roll it back on error, and refetch collections and events.
 import {
+    type InfiniteData,
     type QueryClient,
     type QueryKey,
     useMutation,
@@ -20,12 +21,17 @@ import type { OperationBody, OperationPath } from '../api/operation-types';
 import type { EventResponse, PageEventResponse } from '../api/schemas';
 
 interface SavedEventSnapshot {
-    lists: [QueryKey, PageEventResponse | undefined][];
+    lists: [QueryKey, unknown][];
     detail: EventResponse | undefined;
 }
 
 const setIsSaved = (event: EventResponse, eventId: string, isSaved: boolean): EventResponse =>
     event.id === eventId ? { ...event, isSaved } : event;
+
+const updatePage = (page: PageEventResponse, eventId: string, isSaved: boolean) => ({
+    ...page,
+    content: page.content.map((event) => setIsSaved(event, eventId, isSaved)),
+});
 
 const applyOptimisticIsSaved = async (
     queryClient: QueryClient,
@@ -33,21 +39,27 @@ const applyOptimisticIsSaved = async (
     isSaved: boolean,
 ): Promise<SavedEventSnapshot> => {
     const listKey = [...eventKeys.all, 'getEvents'];
+    const infiniteListKey = [...eventKeys.all, 'getEventsInfinite'];
     const detailKey = eventKeys.getEvent(eventId);
     await queryClient.cancelQueries({ queryKey: eventKeys.all });
 
     const snapshot: SavedEventSnapshot = {
-        lists: queryClient.getQueriesData<PageEventResponse>({ queryKey: listKey }),
+        lists: [
+            ...queryClient.getQueriesData({ queryKey: listKey }),
+            ...queryClient.getQueriesData({ queryKey: infiniteListKey }),
+        ],
         detail: queryClient.getQueryData<EventResponse>(detailKey),
     };
 
     queryClient.setQueriesData<PageEventResponse>({ queryKey: listKey }, (page) =>
-        page
-            ? {
-                  ...page,
-                  content: page.content.map((event) => setIsSaved(event, eventId, isSaved)),
-              }
-            : page,
+        page ? updatePage(page, eventId, isSaved) : page,
+    );
+    queryClient.setQueriesData<InfiniteData<PageEventResponse, number>>(
+        { queryKey: infiniteListKey },
+        (data) =>
+            data
+                ? { ...data, pages: data.pages.map((page) => updatePage(page, eventId, isSaved)) }
+                : data,
     );
     if (snapshot.detail) {
         queryClient.setQueryData(detailKey, setIsSaved(snapshot.detail, eventId, isSaved));
