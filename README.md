@@ -4,9 +4,23 @@ Configurable HTTP client for the EventHR API — generated, typed services and R
 
 ## Install
 
-```bash
-npm install eventhr-http-client
+Published privately to **GitHub Packages** (like `ceps-http-client`), so installing needs a GitHub token with `read:packages`.
+
+Each consuming app has an `.npmrc` in its root (committed, no secret inside):
+
 ```
+@antunsvetic:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+allow-remote=all
+```
+
+and declares the package through an npm alias, so code keeps importing `eventhr-http-client`:
+
+```json
+"eventhr-http-client": "npm:@antunsvetic/eventhr-http-client@^4.0.0"
+```
+
+`NODE_AUTH_TOKEN` must be a real environment variable (npm doesn't read `.env`): export it in `~/.zshrc` locally, and add it as a secret on CI and EAS builds.
 
 ## Usage
 
@@ -59,4 +73,4 @@ npm run changeset        # describe the change, pick semver bump
 git add . && git commit && git push
 ```
 
-The workflow versions the package, publishes it to npm (`NPM_TOKEN` secret) and pushes tags. Pushes without a changeset publish nothing.
+The workflow versions the package, publishes to GitHub Packages using `GITHUB_TOKEN` (no secrets to configure) and pushes tags. Publishing runs on every push and only uploads versions that aren't published yet, so a failed publish is retried by the next push.

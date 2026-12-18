@@ -1,5 +1,5 @@
 {
-  "name": "eventhr-http-client",
+  "name": "@antunsvetic/eventhr-http-client",
   "version": "4.0.0",
   "description": "Configurable HTTP client for the EventHR API",
   "type": "module",
@@ -10,6 +10,10 @@
       "require": "./lib/index.cjs"
     },
     "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
   },
   "main": "./lib/index.cjs",
   "module": "./lib/index.js",
