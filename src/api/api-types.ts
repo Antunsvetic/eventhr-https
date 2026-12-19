@@ -448,6 +448,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/feed/categories/{category-type}/events': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations['getCategoryEvents'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/countries': {
         parameters: {
             query?: never;
@@ -684,6 +700,7 @@ export interface components {
         };
         UpdateCategoryRequest: {
             name: string;
+            icon?: string;
         };
         UpdateAdRequest: {
             title: string;
@@ -754,6 +771,7 @@ export interface components {
         };
         CreateCategoryRequest: {
             name: string;
+            icon?: string;
         };
         UserAuthenticationTokenRequest: {
             username: string;
@@ -785,6 +803,10 @@ export interface components {
         };
         ChangeForgotPasswordRequest: {
             password: string;
+        };
+        FileVoResponse: {
+            id: string;
+            url: string;
         };
         PageUserResponse: {
             /** Format: int64 */
@@ -824,7 +846,7 @@ export interface components {
             id: string;
             name: string;
             username: string;
-            imageId: string;
+            image: components['schemas']['FileVoResponse'];
             role: components['schemas']['UserRole'];
             createdAt: string;
             updatedAt: string | null;
@@ -871,9 +893,14 @@ export interface components {
         FollowResponse: {
             id: string;
             customer: components['schemas']['BaseValueObjectResponse'];
-            organizer: components['schemas']['BaseValueObjectResponse'];
+            organizer: components['schemas']['OrganizerVoResponse'];
             createdAt: string;
             updatedAt: string | null;
+        };
+        OrganizerVoResponse: {
+            id: string;
+            name: string;
+            image: components['schemas']['FileVoResponse'];
         };
         PageFollowResponse: {
             /** Format: int64 */
@@ -922,7 +949,7 @@ export interface components {
             price: number;
             /** Format: int32 */
             capacity: number;
-            organizer: components['schemas']['BaseValueObjectResponse'];
+            organizer: components['schemas']['OrganizerVoResponse'];
             category: components['schemas']['BaseValueObjectResponse'];
             features: components['schemas']['EventFeature'][];
             /** Format: int32 */
@@ -932,12 +959,9 @@ export interface components {
             subEvents: components['schemas']['SubEventResponse'][];
             isDeleted: boolean;
             isSaved: boolean;
+            isAttending: boolean;
             createdAt: string;
             updatedAt: string | null;
-        };
-        FileVoResponse: {
-            id: string;
-            url: string;
         };
         PageEventResponse: {
             /** Format: int64 */
@@ -1057,6 +1081,27 @@ export interface components {
         EventVoResponse: {
             id: string;
             name: string;
+            description: string;
+            startAt: string;
+            endAt: string;
+            address: components['schemas']['AddressResponse'];
+            coordinates: components['schemas']['CoordinatesResponse'];
+            price: number;
+            /** Format: int32 */
+            capacity: number;
+            organizer: components['schemas']['OrganizerVoResponse'];
+            category: components['schemas']['BaseValueObjectResponse'];
+            features: components['schemas']['EventFeature'][];
+            /** Format: int32 */
+            attendeeCount: number;
+            images: components['schemas']['FileVoResponse'][];
+            parentEvent: components['schemas']['BaseValueObjectResponse'] | null;
+            subEvents: components['schemas']['SubEventResponse'][];
+            isDeleted: boolean;
+            isSaved: boolean;
+            isAttending: boolean;
+            createdAt: string;
+            updatedAt: string | null;
         };
         PageCollectionResponse: {
             /** Format: int64 */
@@ -1103,6 +1148,7 @@ export interface components {
         CategoryResponse: {
             id: string;
             name: string;
+            icon: string;
             isDeleted: boolean;
             createdAt: string;
             updatedAt: string | null;
@@ -1183,6 +1229,8 @@ export interface components {
         FileType: 'IMAGE' | 'VIDEO' | 'DOCUMENT';
         /** @enum {string} */
         SocialProvider: 'GOOGLE' | 'FACEBOOK';
+        /** @enum {string} */
+        CategoryType: 'THIS_WEEK' | 'NEXT_WEEK' | 'CROATIA_POPULAR';
     };
     responses: never;
     parameters: never;
@@ -3166,6 +3214,58 @@ export interface operations {
                 };
                 content: {
                     '*/*': components['schemas']['Feed'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    '*/*':
+                        | components['schemas']['ErrorResponse']
+                        | {
+                              [key: string]: string;
+                          }
+                        | string;
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    '*/*': components['schemas']['ErrorResponse'];
+                };
+            };
+        };
+    };
+    getCategoryEvents: {
+        parameters: {
+            query?: {
+                /** @description One-based page index (1..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
+            };
+            header?: never;
+            path: {
+                'category-type': components['schemas']['CategoryType'];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    '*/*': components['schemas']['PageEventResponse'];
                 };
             };
             /** @description Bad Request */
