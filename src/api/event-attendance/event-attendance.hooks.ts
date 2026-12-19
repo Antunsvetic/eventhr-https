@@ -73,15 +73,15 @@ export const useCreateEventAttendance = (
 export const useDeleteEventAttendance = (
     options?: MutationOptions<
         OperationResult<'deleteEventAttendance'>,
-        { id: OperationPath<'deleteEventAttendance'>['id'] }
+        { eventId: OperationPath<'deleteEventAttendance'>['event-id'] }
     >,
 ) => {
     const queryClient = useQueryClient();
     const { invalidate = [], onSuccess, ...mutationOptions } = options ?? {};
     return useMutation({
         ...mutationOptions,
-        mutationFn: (variables: { id: OperationPath<'deleteEventAttendance'>['id'] }) =>
-            unwrap(EventAttendance.v1.deleteEventAttendance(variables.id)),
+        mutationFn: (variables: { eventId: OperationPath<'deleteEventAttendance'>['event-id'] }) =>
+            unwrap(EventAttendance.v1.deleteEventAttendance(variables.eventId)),
         onSuccess: async (...args) => {
             await invalidateQueries(queryClient, [eventAttendanceKeys.all, ...invalidate]);
             await onSuccess?.(...args);
