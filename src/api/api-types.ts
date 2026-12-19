@@ -592,7 +592,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/api/v1/event-attendances/{id}': {
+    '/api/v1/event-attendances/{event-id}': {
         parameters: {
             query?: never;
             header?: never;
@@ -813,6 +813,8 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            first: boolean;
+            last: boolean;
             pageable: components['schemas']['PageableObject'];
             /** Format: int32 */
             size: number;
@@ -822,8 +824,6 @@ export interface components {
             sort: components['schemas']['SortObject'];
             /** Format: int32 */
             numberOfElements: number;
-            first: boolean;
-            last: boolean;
             empty: boolean;
         };
         PageableObject: {
@@ -877,6 +877,8 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            first: boolean;
+            last: boolean;
             pageable: components['schemas']['PageableObject'];
             /** Format: int32 */
             size: number;
@@ -886,8 +888,6 @@ export interface components {
             sort: components['schemas']['SortObject'];
             /** Format: int32 */
             numberOfElements: number;
-            first: boolean;
-            last: boolean;
             empty: boolean;
         };
         FollowResponse: {
@@ -907,6 +907,8 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            first: boolean;
+            last: boolean;
             pageable: components['schemas']['PageableObject'];
             /** Format: int32 */
             size: number;
@@ -916,8 +918,6 @@ export interface components {
             sort: components['schemas']['SortObject'];
             /** Format: int32 */
             numberOfElements: number;
-            first: boolean;
-            last: boolean;
             empty: boolean;
         };
         Feed: {
@@ -968,6 +968,8 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            first: boolean;
+            last: boolean;
             pageable: components['schemas']['PageableObject'];
             /** Format: int32 */
             size: number;
@@ -977,8 +979,6 @@ export interface components {
             sort: components['schemas']['SortObject'];
             /** Format: int32 */
             numberOfElements: number;
-            first: boolean;
-            last: boolean;
             empty: boolean;
         };
         SubEventResponse: {
@@ -1012,6 +1012,8 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            first: boolean;
+            last: boolean;
             pageable: components['schemas']['PageableObject'];
             /** Format: int32 */
             size: number;
@@ -1021,8 +1023,6 @@ export interface components {
             sort: components['schemas']['SortObject'];
             /** Format: int32 */
             numberOfElements: number;
-            first: boolean;
-            last: boolean;
             empty: boolean;
         };
         CountryResponse: {
@@ -1034,6 +1034,8 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            first: boolean;
+            last: boolean;
             pageable: components['schemas']['PageableObject'];
             /** Format: int32 */
             size: number;
@@ -1043,8 +1045,6 @@ export interface components {
             sort: components['schemas']['SortObject'];
             /** Format: int32 */
             numberOfElements: number;
-            first: boolean;
-            last: boolean;
             empty: boolean;
         };
         CountyResponse: {
@@ -1057,6 +1057,8 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            first: boolean;
+            last: boolean;
             pageable: components['schemas']['PageableObject'];
             /** Format: int32 */
             size: number;
@@ -1066,8 +1068,6 @@ export interface components {
             sort: components['schemas']['SortObject'];
             /** Format: int32 */
             numberOfElements: number;
-            first: boolean;
-            last: boolean;
             empty: boolean;
         };
         CollectionResponse: {
@@ -1108,6 +1108,8 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            first: boolean;
+            last: boolean;
             pageable: components['schemas']['PageableObject'];
             /** Format: int32 */
             size: number;
@@ -1117,8 +1119,6 @@ export interface components {
             sort: components['schemas']['SortObject'];
             /** Format: int32 */
             numberOfElements: number;
-            first: boolean;
-            last: boolean;
             empty: boolean;
         };
         CityResponse: {
@@ -1132,6 +1132,8 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            first: boolean;
+            last: boolean;
             pageable: components['schemas']['PageableObject'];
             /** Format: int32 */
             size: number;
@@ -1141,8 +1143,6 @@ export interface components {
             sort: components['schemas']['SortObject'];
             /** Format: int32 */
             numberOfElements: number;
-            first: boolean;
-            last: boolean;
             empty: boolean;
         };
         CategoryResponse: {
@@ -1158,6 +1158,8 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            first: boolean;
+            last: boolean;
             pageable: components['schemas']['PageableObject'];
             /** Format: int32 */
             size: number;
@@ -1167,8 +1169,6 @@ export interface components {
             sort: components['schemas']['SortObject'];
             /** Format: int32 */
             numberOfElements: number;
-            first: boolean;
-            last: boolean;
             empty: boolean;
         };
         AdResponse: {
@@ -1185,6 +1185,8 @@ export interface components {
             totalElements: number;
             /** Format: int32 */
             totalPages: number;
+            first: boolean;
+            last: boolean;
             pageable: components['schemas']['PageableObject'];
             /** Format: int32 */
             size: number;
@@ -1194,8 +1196,6 @@ export interface components {
             sort: components['schemas']['SortObject'];
             /** Format: int32 */
             numberOfElements: number;
-            first: boolean;
-            last: boolean;
             empty: boolean;
         };
         /** @enum {string} */
@@ -3675,7 +3675,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                id: string;
+                'event-id': string;
             };
             cookie?: never;
         };

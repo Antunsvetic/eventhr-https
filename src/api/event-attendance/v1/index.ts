@@ -24,10 +24,10 @@ class EventAttendanceClient extends HttpClient {
     }
 
     deleteEventAttendance(
-        id: OperationPath<'deleteEventAttendance'>['id'],
+        eventId: OperationPath<'deleteEventAttendance'>['event-id'],
     ): Promise<ApiResponse<OperationResult<'deleteEventAttendance'>>> {
         return this.client.delete<OperationResult<'deleteEventAttendance'>>(
-            `${this.endpoint}/${id}`,
+            `${this.endpoint}/${eventId}`,
         );
     }
 }
