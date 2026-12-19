@@ -1,6 +1,6 @@
 {
   "name": "@antunsvetic/eventhr-http-client",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Configurable HTTP client for the EventHR API",
   "type": "module",
   "exports": {
