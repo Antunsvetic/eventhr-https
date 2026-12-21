@@ -811,11 +811,7 @@ export interface components {
         SocialAuthenticationTokenRequest: {
             provider: components['schemas']['SocialProvider'];
             token: string;
-        };
-        SocialAuthenticationResponse: {
-            email: string;
-            name: string;
-            provider: string;
+            notificationToken?: string;
         };
         RefreshTokenRequest: {
             refreshToken: string;
@@ -2824,7 +2820,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    '*/*': components['schemas']['SocialAuthenticationResponse'];
+                    '*/*': components['schemas']['AuthenticationTokenResponse'];
                 };
             };
             /** @description Bad Request */
