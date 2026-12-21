@@ -13,6 +13,7 @@ export const TYPE_VALUES = [
     'FACEBOOK',
     'INSTAGRAM',
     'LINKEDIN',
+    'TIKTOK',
     'YOUTUBE',
 ] as const satisfies readonly Type[];
 
