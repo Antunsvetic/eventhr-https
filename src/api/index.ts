@@ -29,6 +29,7 @@ export * from './feed';
 export * from './file';
 export * from './follow';
 export * from './forgot-password';
+export * from './map-event';
 export * from './onboarding';
 export * from './organizer';
 export * from './search';

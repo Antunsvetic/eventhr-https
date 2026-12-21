@@ -20,6 +20,7 @@ import Feed from './feed';
 import File from './file';
 import Follow from './follow';
 import ForgotPassword from './forgot-password';
+import MapEvent from './map-event';
 import Onboarding from './onboarding';
 import Organizer from './organizer';
 import Search from './search';
@@ -44,6 +45,7 @@ export class EventhrHttpClient {
     readonly File = File;
     readonly Follow = Follow;
     readonly ForgotPassword = ForgotPassword;
+    readonly MapEvent = MapEvent;
     readonly Onboarding = Onboarding;
     readonly Organizer = Organizer;
     readonly Search = Search;
