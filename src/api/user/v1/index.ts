@@ -11,6 +11,10 @@ import type {
 class UserClient extends HttpClient {
     endpoint = '/api/v1/users';
 
+    getUser(id: OperationPath<'getUser'>['id']): Promise<ApiResponse<OperationResult<'getUser'>>> {
+        return this.client.get<OperationResult<'getUser'>>(`${this.endpoint}/${id}`);
+    }
+
     editUser(
         id: OperationPath<'editUser'>['id'],
         data: OperationBody<'editUser'>,

@@ -20,11 +20,23 @@ import type { MutationOptions, UseQueryOptions, UseInfiniteQueryOptions } from '
 
 export const categoryKeys = {
     all: ['category'] as const,
+    getCategory: (id: OperationPath<'getCategory'>['id']) =>
+        [...categoryKeys.all, 'getCategory', id] as const,
     getCategories: (params?: OperationQuery<'getCategories'>) =>
         [...categoryKeys.all, 'getCategories', params] as const,
     getCategoriesInfinite: (params?: Omit<OperationQuery<'getCategories'>, 'page'>) =>
         [...categoryKeys.all, 'getCategoriesInfinite', params] as const,
 };
+
+export const useGetCategory = <TData = OperationResult<'getCategory'>>(
+    id: OperationPath<'getCategory'>['id'],
+    options?: UseQueryOptions<OperationResult<'getCategory'>, TData>,
+) =>
+    useQuery({
+        ...options,
+        queryKey: categoryKeys.getCategory(id),
+        queryFn: () => unwrap(Category.v1.getCategory(id)),
+    });
 
 export const useUpdateCategory = (
     options?: MutationOptions<

@@ -20,12 +20,23 @@ import type { MutationOptions, UseQueryOptions, UseInfiniteQueryOptions } from '
 
 export const userKeys = {
     all: ['user'] as const,
+    getUser: (id: OperationPath<'getUser'>['id']) => [...userKeys.all, 'getUser', id] as const,
     getAllUsers: (params?: OperationQuery<'getAllUsers'>) =>
         [...userKeys.all, 'getAllUsers', params] as const,
     getAllUsersInfinite: (params?: Omit<OperationQuery<'getAllUsers'>, 'page'>) =>
         [...userKeys.all, 'getAllUsersInfinite', params] as const,
     getProfile: () => [...userKeys.all, 'getProfile'] as const,
 };
+
+export const useGetUser = <TData = OperationResult<'getUser'>>(
+    id: OperationPath<'getUser'>['id'],
+    options?: UseQueryOptions<OperationResult<'getUser'>, TData>,
+) =>
+    useQuery({
+        ...options,
+        queryKey: userKeys.getUser(id),
+        queryFn: () => unwrap(User.v1.getUser(id)),
+    });
 
 export const useEditUser = (
     options?: MutationOptions<
