@@ -847,10 +847,10 @@ export interface components {
             url: string;
         };
         PageUserResponse: {
-            /** Format: int32 */
-            totalPages: number;
             /** Format: int64 */
             totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
             first: boolean;
             last: boolean;
             pageable: components['schemas']['PageableObject'];
@@ -913,10 +913,10 @@ export interface components {
             following: boolean;
         };
         PageOrganizerResponse: {
-            /** Format: int32 */
-            totalPages: number;
             /** Format: int64 */
             totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
             first: boolean;
             last: boolean;
             pageable: components['schemas']['PageableObject'];
@@ -968,10 +968,10 @@ export interface components {
             image: components['schemas']['FileVoResponse'];
         };
         PageFollowResponse: {
-            /** Format: int32 */
-            totalPages: number;
             /** Format: int64 */
             totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
             first: boolean;
             last: boolean;
             pageable: components['schemas']['PageableObject'];
@@ -1026,10 +1026,30 @@ export interface components {
             address: components['schemas']['AddressResponse'];
             isSaved: boolean;
             images: components['schemas']['FileVoResponse'][];
+            subEvents: components['schemas']['SubEventResponse'][];
         };
         FeedSection: {
             type: string;
         } & (components['schemas']['FeedCategorySection'] | components['schemas']['FeedAdSection']);
+        SubEventResponse: {
+            id: string;
+            name: string;
+            description: string;
+            startAt: string;
+            endAt: string;
+            address: components['schemas']['AddressResponse'];
+            coordinates: components['schemas']['CoordinatesResponse'];
+            price: number;
+            /** Format: int32 */
+            capacity: number;
+            images: components['schemas']['FileVoResponse'][];
+            features: components['schemas']['EventFeature'][];
+            /** Format: int32 */
+            attendeeCount: number;
+            isDeleted: boolean;
+            createdAt: string;
+            updatedAt: string | null;
+        };
         EventResponse: {
             id: string;
             name: string;
@@ -1057,10 +1077,10 @@ export interface components {
             updatedAt: string | null;
         };
         PageEventResponse: {
-            /** Format: int32 */
-            totalPages: number;
             /** Format: int64 */
             totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
             first: boolean;
             last: boolean;
             pageable: components['schemas']['PageableObject'];
@@ -1074,25 +1094,6 @@ export interface components {
             numberOfElements: number;
             empty: boolean;
         };
-        SubEventResponse: {
-            id: string;
-            name: string;
-            description: string;
-            startAt: string;
-            endAt: string;
-            address: components['schemas']['AddressResponse'];
-            coordinates: components['schemas']['CoordinatesResponse'];
-            price: number;
-            /** Format: int32 */
-            capacity: number;
-            images: components['schemas']['FileVoResponse'][];
-            features: components['schemas']['EventFeature'][];
-            /** Format: int32 */
-            attendeeCount: number;
-            isDeleted: boolean;
-            createdAt: string;
-            updatedAt: string | null;
-        };
         EventAttendanceResponse: {
             id: string;
             user: components['schemas']['BaseValueObjectResponse'];
@@ -1101,10 +1102,10 @@ export interface components {
             updatedAt: string | null;
         };
         PageEventAttendanceResponse: {
-            /** Format: int32 */
-            totalPages: number;
             /** Format: int64 */
             totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
             first: boolean;
             last: boolean;
             pageable: components['schemas']['PageableObject'];
@@ -1123,10 +1124,10 @@ export interface components {
             name: string;
         };
         PageCountryResponse: {
-            /** Format: int32 */
-            totalPages: number;
             /** Format: int64 */
             totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
             first: boolean;
             last: boolean;
             pageable: components['schemas']['PageableObject'];
@@ -1146,10 +1147,10 @@ export interface components {
             country: components['schemas']['BaseValueObjectResponse'];
         };
         PageCountyResponse: {
-            /** Format: int32 */
-            totalPages: number;
             /** Format: int64 */
             totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
             first: boolean;
             last: boolean;
             pageable: components['schemas']['PageableObject'];
@@ -1197,10 +1198,10 @@ export interface components {
             updatedAt: string | null;
         };
         PageCollectionResponse: {
-            /** Format: int32 */
-            totalPages: number;
             /** Format: int64 */
             totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
             first: boolean;
             last: boolean;
             pageable: components['schemas']['PageableObject'];
@@ -1221,10 +1222,10 @@ export interface components {
             county: components['schemas']['BaseValueObjectResponse'];
         };
         PageCityResponse: {
-            /** Format: int32 */
-            totalPages: number;
             /** Format: int64 */
             totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
             first: boolean;
             last: boolean;
             pageable: components['schemas']['PageableObject'];
@@ -1247,10 +1248,10 @@ export interface components {
             updatedAt: string | null;
         };
         PageCategoryResponse: {
-            /** Format: int32 */
-            totalPages: number;
             /** Format: int64 */
             totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
             first: boolean;
             last: boolean;
             pageable: components['schemas']['PageableObject'];
@@ -1274,10 +1275,10 @@ export interface components {
             updatedAt: string | null;
         };
         PageAdResponse: {
-            /** Format: int32 */
-            totalPages: number;
             /** Format: int64 */
             totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
             first: boolean;
             last: boolean;
             pageable: components['schemas']['PageableObject'];
