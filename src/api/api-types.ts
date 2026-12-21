@@ -448,6 +448,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/map/events': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations['getMapEvents'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/feed': {
         parameters: {
             query?: never;
@@ -914,6 +930,31 @@ export interface components {
             numberOfElements: number;
             empty: boolean;
         };
+        CoordinatesResponse: {
+            /** Format: double */
+            latitude: number;
+            /** Format: double */
+            longitude: number;
+        };
+        MapEvent: {
+            id: string;
+            name: string;
+            price: number;
+            startAt: string;
+            endAt: string;
+            coordinates: components['schemas']['CoordinatesResponse'];
+            category: components['schemas']['MapEventCategory'];
+            address: components['schemas']['MapEventAddress'];
+            images: components['schemas']['FileVoResponse'][];
+        };
+        MapEventAddress: {
+            address: string;
+            cityName: string;
+        };
+        MapEventCategory: {
+            name: string;
+            icon: string;
+        };
         FollowResponse: {
             id: string;
             customer: components['schemas']['BaseValueObjectResponse'];
@@ -989,12 +1030,6 @@ export interface components {
         FeedSection: {
             type: string;
         } & (components['schemas']['FeedCategorySection'] | components['schemas']['FeedAdSection']);
-        CoordinatesResponse: {
-            /** Format: double */
-            latitude: number;
-            /** Format: double */
-            longitude: number;
-        };
         EventResponse: {
             id: string;
             name: string;
@@ -3424,6 +3459,49 @@ export interface operations {
                 };
                 content: {
                     '*/*': components['schemas']['OrganizerResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    '*/*':
+                        | components['schemas']['ErrorResponse']
+                        | {
+                              [key: string]: string;
+                          }
+                        | string;
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    '*/*': components['schemas']['ErrorResponse'];
+                };
+            };
+        };
+    };
+    getMapEvents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    '*/*': components['schemas']['MapEvent'][];
                 };
             };
             /** @description Bad Request */
