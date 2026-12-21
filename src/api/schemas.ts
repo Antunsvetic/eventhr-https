@@ -77,3 +77,4 @@ export type UserRole = Schemas['UserRole'];
 export type FileType = Schemas['FileType'];
 export type SocialProvider = Schemas['SocialProvider'];
 export type CategoryType = Schemas['CategoryType'];
+export type Statu = Schemas['Statu'];
