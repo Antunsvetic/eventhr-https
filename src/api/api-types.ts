@@ -1291,6 +1291,8 @@ export interface components {
         SocialProvider: 'GOOGLE' | 'FACEBOOK';
         /** @enum {string} */
         CategoryType: 'THIS_WEEK' | 'NEXT_WEEK' | 'CROATIA_POPULAR';
+        /** @enum {string} */
+        Statu: 'UPCOMING' | 'LIVE' | 'FINISHED';
     };
     responses: never;
     parameters: never;
@@ -2079,6 +2081,8 @@ export interface operations {
                 /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
                 sort?: string[];
                 userRole?: components['schemas']['UserRole'];
+                search?: string;
+                emailVerified?: boolean;
             };
             header?: never;
             path?: never;
@@ -2469,6 +2473,11 @@ export interface operations {
                 categoryId?: string;
                 sortByAttendeeCount?: boolean;
                 attending?: boolean;
+                status?: components['schemas']['Statu'];
+                free?: boolean;
+                priceFrom?: number;
+                priceTo?: number;
+                hasFreePlaces?: boolean;
             };
             header?: never;
             path?: never;
@@ -2565,6 +2574,7 @@ export interface operations {
                 /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
                 sort?: string[];
                 eventId?: string;
+                search?: string;
             };
             header?: never;
             path?: never;

@@ -6,6 +6,7 @@ import type {
     FileType,
     SocialProvider,
     CategoryType,
+    Statu,
 } from './schemas';
 
 export const TYPE_VALUES = [
@@ -65,3 +66,5 @@ export const CATEGORY_TYPE_VALUES = [
     'NEXT_WEEK',
     'CROATIA_POPULAR',
 ] as const satisfies readonly CategoryType[];
+
+export const STATU_VALUES = ['UPCOMING', 'LIVE', 'FINISHED'] as const satisfies readonly Statu[];
