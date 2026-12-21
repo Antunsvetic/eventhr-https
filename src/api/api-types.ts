@@ -1007,6 +1007,7 @@ export interface components {
             /** Format: int32 */
             capacity: number;
             organizer: components['schemas']['OrganizerVoResponse'];
+            subOrganizer: components['schemas']['BaseValueObjectResponse'];
             category: components['schemas']['BaseValueObjectResponse'];
             features: components['schemas']['EventFeature'][];
             /** Format: int32 */
