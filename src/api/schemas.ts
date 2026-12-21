@@ -30,7 +30,6 @@ export type CreateCategoryRequest = Schemas['CreateCategoryRequest'];
 export type UserAuthenticationTokenRequest = Schemas['UserAuthenticationTokenRequest'];
 export type AuthenticationTokenResponse = Schemas['AuthenticationTokenResponse'];
 export type SocialAuthenticationTokenRequest = Schemas['SocialAuthenticationTokenRequest'];
-export type SocialAuthenticationResponse = Schemas['SocialAuthenticationResponse'];
 export type RefreshTokenRequest = Schemas['RefreshTokenRequest'];
 export type CreateAdRequest = Schemas['CreateAdRequest'];
 export type ChangeForgotPasswordRequest = Schemas['ChangeForgotPasswordRequest'];
