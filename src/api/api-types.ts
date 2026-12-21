@@ -240,6 +240,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/collections/{id}/events': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations['addEvent'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/categories': {
         parameters: {
             query?: never;
@@ -636,9 +652,15 @@ export interface components {
         EditUserRequest: {
             name: string;
             username: string;
+            description?: string;
             password?: string;
             /** Format: uuid */
             imageId?: string;
+            socialLinks?: components['schemas']['SocialLinkDto'][];
+        };
+        SocialLinkDto: {
+            type: components['schemas']['Type'];
+            url: string;
         };
         UpdateOnboardingRequest: {
             categoryIds: string[];
@@ -769,6 +791,10 @@ export interface components {
             name: string;
             eventIds?: string[];
         };
+        AddCollectionEventRequest: {
+            /** Format: uuid */
+            eventId: string;
+        };
         CreateCategoryRequest: {
             name: string;
             icon?: string;
@@ -837,6 +863,10 @@ export interface components {
             sort: components['schemas']['SortObject'];
             unpaged: boolean;
         };
+        SocialLinkResponse: {
+            type: components['schemas']['Type'];
+            url: string;
+        };
         SortObject: {
             sorted: boolean;
             empty: boolean;
@@ -846,30 +876,28 @@ export interface components {
             id: string;
             name: string;
             username: string;
+            description: string;
             image: components['schemas']['FileVoResponse'];
+            socialLinks: components['schemas']['SocialLinkResponse'][];
             role: components['schemas']['UserRole'];
             createdAt: string;
             updatedAt: string | null;
-            emailVerified: boolean;
             onboarded: boolean;
-        };
-        BaseValueObject: {
-            id: components['schemas']['Id'];
-            name: string;
-        };
-        Id: {
-            value: string;
+            emailVerified: boolean;
         };
         Search: {
-            events: components['schemas']['BaseValueObject'][];
-            categories: components['schemas']['BaseValueObject'][];
-            cities: components['schemas']['BaseValueObject'][];
-            counties: components['schemas']['BaseValueObject'][];
-            countries: components['schemas']['BaseValueObject'][];
+            events: components['schemas']['BaseValueObjectResponse'][];
+            categories: components['schemas']['BaseValueObjectResponse'][];
+            cities: components['schemas']['BaseValueObjectResponse'][];
+            counties: components['schemas']['BaseValueObjectResponse'][];
+            countries: components['schemas']['BaseValueObjectResponse'][];
         };
         OrganizerResponse: {
             id: string;
             name: string;
+            description: string;
+            image: components['schemas']['FileVoResponse'];
+            socialLinks: components['schemas']['SocialLinkResponse'][];
             following: boolean;
         };
         PageOrganizerResponse: {
@@ -920,18 +948,51 @@ export interface components {
             numberOfElements: number;
             empty: boolean;
         };
-        Feed: {
-            sections: components['schemas']['FeedSection'][];
-        };
-        FeedSection: {
-            type: string;
-        };
         AddressResponse: {
             countryVo: components['schemas']['CountryVoResponse'];
             address: string;
             postalCode: string;
             locationName: string;
         };
+        Feed: {
+            sections: components['schemas']['FeedSection'][];
+        };
+        FeedAd: {
+            title: string;
+            description: string;
+            url: string;
+            image: components['schemas']['FileVoResponse'];
+        };
+        FeedAdSection: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: 'ad';
+            ads: components['schemas']['FeedAd'][];
+        };
+        FeedCategorySection: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: 'category';
+            categoryType: components['schemas']['CategoryType'];
+            title: string;
+            events: components['schemas']['FeedEvent'][];
+        };
+        FeedEvent: {
+            id: string;
+            name: string;
+            startAt: string;
+            endAt: string;
+            address: components['schemas']['AddressResponse'];
+            isSaved: boolean;
+            images: components['schemas']['FileVoResponse'][];
+        };
+        FeedSection: {
+            type: string;
+        } & (components['schemas']['FeedCategorySection'] | components['schemas']['FeedAdSection']);
         CoordinatesResponse: {
             /** Format: double */
             latitude: number;
@@ -1198,6 +1259,8 @@ export interface components {
             numberOfElements: number;
             empty: boolean;
         };
+        /** @enum {string} */
+        Type: 'FACEBOOK' | 'INSTAGRAM' | 'LINKEDIN' | 'YOUTUBE';
         /** @enum {string} */
         EventFeature:
             | 'FREE_ENTRY'
@@ -2273,6 +2336,7 @@ export interface operations {
                 dateTo?: string;
                 categoryId?: string;
                 sortByAttendeeCount?: boolean;
+                attending?: boolean;
             };
             header?: never;
             path?: never;
@@ -2516,6 +2580,53 @@ export interface operations {
         requestBody: {
             content: {
                 'application/json': components['schemas']['CreateCollectionRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    '*/*':
+                        | components['schemas']['ErrorResponse']
+                        | {
+                              [key: string]: string;
+                          }
+                        | string;
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    '*/*': components['schemas']['ErrorResponse'];
+                };
+            };
+        };
+    };
+    addEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['AddCollectionEventRequest'];
             };
         };
         responses: {

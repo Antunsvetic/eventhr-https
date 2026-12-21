@@ -42,6 +42,13 @@ class CollectionClient extends HttpClient {
         return this.client.post<OperationResult<'createCollection'>>(this.endpoint, data);
     }
 
+    addEvent(
+        id: OperationPath<'addEvent'>['id'],
+        data: OperationBody<'addEvent'>,
+    ): Promise<ApiResponse<OperationResult<'addEvent'>>> {
+        return this.client.post<OperationResult<'addEvent'>>(`${this.endpoint}/${id}/events`, data);
+    }
+
     removeEventFromCollections(
         eventId: OperationPath<'removeEventFromCollections'>['event-id'],
     ): Promise<ApiResponse<OperationResult<'removeEventFromCollections'>>> {
