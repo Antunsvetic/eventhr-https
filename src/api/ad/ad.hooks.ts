@@ -20,10 +20,21 @@ import type { MutationOptions, UseQueryOptions, UseInfiniteQueryOptions } from '
 
 export const adKeys = {
     all: ['ad'] as const,
+    getAd: (id: OperationPath<'getAd'>['id']) => [...adKeys.all, 'getAd', id] as const,
     getAds: (params?: OperationQuery<'getAds'>) => [...adKeys.all, 'getAds', params] as const,
     getAdsInfinite: (params?: Omit<OperationQuery<'getAds'>, 'page'>) =>
         [...adKeys.all, 'getAdsInfinite', params] as const,
 };
+
+export const useGetAd = <TData = OperationResult<'getAd'>>(
+    id: OperationPath<'getAd'>['id'],
+    options?: UseQueryOptions<OperationResult<'getAd'>, TData>,
+) =>
+    useQuery({
+        ...options,
+        queryKey: adKeys.getAd(id),
+        queryFn: () => unwrap(Ad.v1.getAd(id)),
+    });
 
 export const useUpdateAd = (
     options?: MutationOptions<

@@ -11,6 +11,10 @@ import type {
 class AdClient extends HttpClient {
     endpoint = '/api/v1/ads';
 
+    getAd(id: OperationPath<'getAd'>['id']): Promise<ApiResponse<OperationResult<'getAd'>>> {
+        return this.client.get<OperationResult<'getAd'>>(`${this.endpoint}/${id}`);
+    }
+
     updateAd(
         id: OperationPath<'updateAd'>['id'],
         data: OperationBody<'updateAd'>,

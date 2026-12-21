@@ -11,6 +11,12 @@ import type {
 class CategoryClient extends HttpClient {
     endpoint = '/api/v1/categories';
 
+    getCategory(
+        id: OperationPath<'getCategory'>['id'],
+    ): Promise<ApiResponse<OperationResult<'getCategory'>>> {
+        return this.client.get<OperationResult<'getCategory'>>(`${this.endpoint}/${id}`);
+    }
+
     updateCategory(
         id: OperationPath<'updateCategory'>['id'],
         data: OperationBody<'updateCategory'>,
