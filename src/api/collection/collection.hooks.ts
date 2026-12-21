@@ -122,6 +122,27 @@ export const useCreateCollection = (
     });
 };
 
+export const useAddEvent = (
+    options?: MutationOptions<
+        OperationResult<'addEvent'>,
+        { id: OperationPath<'addEvent'>['id']; data: OperationBody<'addEvent'> }
+    >,
+) => {
+    const queryClient = useQueryClient();
+    const { invalidate = [], onSuccess, ...mutationOptions } = options ?? {};
+    return useMutation({
+        ...mutationOptions,
+        mutationFn: (variables: {
+            id: OperationPath<'addEvent'>['id'];
+            data: OperationBody<'addEvent'>;
+        }) => unwrap(Collection.v1.addEvent(variables.id, variables.data)),
+        onSuccess: async (...args) => {
+            await invalidateQueries(queryClient, [collectionKeys.all, ...invalidate]);
+            await onSuccess?.(...args);
+        },
+    });
+};
+
 export const useRemoveEventFromCollections = (
     options?: MutationOptions<
         OperationResult<'removeEventFromCollections'>,
