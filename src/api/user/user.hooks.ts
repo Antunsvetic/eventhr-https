@@ -118,6 +118,25 @@ export const useCreateSubOrganizer = (
     });
 };
 
+export const useResendVerificationEmail = (
+    options?: MutationOptions<
+        OperationResult<'resendVerificationEmail'>,
+        { data: OperationBody<'resendVerificationEmail'> }
+    >,
+) => {
+    const queryClient = useQueryClient();
+    const { invalidate = [], onSuccess, ...mutationOptions } = options ?? {};
+    return useMutation({
+        ...mutationOptions,
+        mutationFn: (variables: { data: OperationBody<'resendVerificationEmail'> }) =>
+            unwrap(User.v1.resendVerificationEmail(variables.data)),
+        onSuccess: async (...args) => {
+            await invalidateQueries(queryClient, [userKeys.all, ...invalidate]);
+            await onSuccess?.(...args);
+        },
+    });
+};
+
 export const useCreateOrganizer = (
     options?: MutationOptions<
         OperationResult<'createOrganizer'>,
