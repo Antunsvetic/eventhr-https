@@ -1,5 +1,11 @@
 # eventhr-http-client
 
+## 4.0.11
+
+### Patch Changes
+
+- fdd191a: Regenerate API client from the latest OpenAPI spec
+
 ## 4.0.10
 
 ### Patch Changes
