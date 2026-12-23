@@ -43,6 +43,15 @@ class UserClient extends HttpClient {
         );
     }
 
+    resendVerificationEmail(
+        data: OperationBody<'resendVerificationEmail'>,
+    ): Promise<ApiResponse<OperationResult<'resendVerificationEmail'>>> {
+        return this.client.post<OperationResult<'resendVerificationEmail'>>(
+            `${this.endpoint}/resend-verification`,
+            data,
+        );
+    }
+
     createOrganizer(
         data: OperationBody<'createOrganizer'>,
     ): Promise<ApiResponse<OperationResult<'createOrganizer'>>> {

@@ -17,6 +17,7 @@ export type UpdateCollectionRequest = Schemas['UpdateCollectionRequest'];
 export type UpdateCategoryRequest = Schemas['UpdateCategoryRequest'];
 export type UpdateAdRequest = Schemas['UpdateAdRequest'];
 export type CreateUserRequest = Schemas['CreateUserRequest'];
+export type ResendVerificationEmailRequest = Schemas['ResendVerificationEmailRequest'];
 export type CreateOrganizerUserRequest = Schemas['CreateOrganizerUserRequest'];
 export type CreateOnboardingRequest = Schemas['CreateOnboardingRequest'];
 export type ForgotPasswordCreateRequest = Schemas['ForgotPasswordCreateRequest'];

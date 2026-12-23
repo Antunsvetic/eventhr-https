@@ -128,6 +128,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/users/resend-verification': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations['resendVerificationEmail'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/users/organizer': {
         parameters: {
             query?: never;
@@ -751,6 +767,9 @@ export interface components {
             name: string;
             username: string;
             password: string;
+        };
+        ResendVerificationEmailRequest: {
+            email: string;
         };
         CreateOrganizerUserRequest: {
             name: string;
@@ -2215,6 +2234,51 @@ export interface operations {
         requestBody: {
             content: {
                 'application/json': components['schemas']['CreateUserRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    '*/*':
+                        | components['schemas']['ErrorResponse']
+                        | {
+                              [key: string]: string;
+                          }
+                        | string;
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    '*/*': components['schemas']['ErrorResponse'];
+                };
+            };
+        };
+    };
+    resendVerificationEmail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['ResendVerificationEmailRequest'];
             };
         };
         responses: {
